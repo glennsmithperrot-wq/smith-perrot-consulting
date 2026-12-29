@@ -20,13 +20,42 @@
         rel="stylesheet" />
   <link rel="icon" href="spc-logo.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="style.css" />
+  <style>
+    .feedback {background:#f9f5eb;scroll-margin-top:90px}
+    .feedback-layout {display:grid;grid-template-columns: .9fr 1.1fr;gap:clamp(28px,5vw,70px);align-items:start}
+    .feedback-intro {padding-top:12px}
+    .feedback-intro h2 {margin-bottom:20px}
+    .feedback-intro p:not(.eyebrow) {color:var(--ink-2);max-width:48ch;margin-bottom:16px;font-size:1.06rem}
+    .feedback-intro .eyebrow {align-items:center;gap:10px}
+    .feedback-intro p.feedback-note {padding-left:16px;border-left:3px solid #ca8835;font-size:.96rem}
+    .feedback details {min-width:0;background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow-soft)}
+    .feedback summary {display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;background:var(--ink);color:white;padding:22px 24px;font-weight:700;list-style:none}
+    .feedback summary::-webkit-details-marker {display:none}
+    .feedback summary::after {content:'+';color:#f4cd8b;font-size:1.6rem;line-height:1}
+    .feedback details[open] summary::after {content:'−'}
+    .feedback summary:focus-visible {outline-offset:-4px}
+    .feedback form {display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:clamp(18px,3vw,30px)}
+    .feedback label,.feedback fieldset {min-width:0;font-weight:650}
+    .feedback :is(input,select,textarea) {min-width:0;font-size:1rem;font-weight:400;line-height:1.45}
+    .feedback textarea {min-height:105px}
+    .feedback fieldset {margin:0;padding:0;border:0}
+    .feedback legend {padding:0;margin-bottom:6px;line-height:1.4}
+    .feedback fieldset label {display:flex;align-items:flex-start;gap:10px;font-weight:400;padding:7px 0;cursor:pointer;line-height:1.45}
+    .feedback input[type=radio] {accent-color:var(--blue-dark);width:18px;height:18px;min-height:0;flex:none;margin:3px 0}
+    .feedback small {color:var(--muted);font-size:.88rem;font-weight:400;line-height:1.5}
+    .feedback [hidden] {display:none}
+    .feedback [role=status]:not(:empty) {padding:22px;color:var(--ink);font-weight:600}
+    .feedback button:disabled {opacity:.65;cursor:wait}
+    @media(max-width:900px){.feedback-layout{grid-template-columns:minmax(0,1fr)}}
+    @media(max-width:600px){.announcement-inner .feedback-link{flex-basis:100%;text-align:center}.feedback summary{padding:18px}}
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <div class="announcement-bar">
     <div class="container announcement-inner">
-      <span>Smith-Perrot Education Services</span>
+      <a class="feedback-link" href="#reviews">Share Your Experience</a>
       <a href="mailto:glennsmithperrot@gmail.com">glennsmithperrot@gmail.com</a>
       <a href="https://www.linkedin.com/in/glennsjsmithperrot/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     </div>
@@ -244,6 +273,54 @@
       </div>
     </section>
 
+    <section class="section feedback" id="reviews" aria-labelledby="feedback-title">
+      <div class="container feedback-layout">
+        <div class="feedback-intro">
+          <p class="eyebrow"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-9l-6 4v-4H3V5a1 1 0 0 1 1-1ZM7 9h10M7 13h6"/></svg>Feedback</p>
+          <h2 id="feedback-title">In Their Own Words</h2>
+          <!-- Add only personally reviewed quotes with explicit permission here. Use the approved name or Anonymous. -->
+          <p>Have we worked together? Maybe I was your mentor, we planned a program together, or you came to one of my workshops. I’d love to hear what stayed with you and what I could do better.</p>
+          <p class="feedback-note">Your note comes to me first. I’ll only share it here if you give me permission. I won’t publish your email or list your employer.</p>
+        </div>
+        <details id="share-your-experience">
+          <summary>Share Your Experience</summary>
+          <form id="feedback-form" method="post" action="https://formspree.io/f/mzzvwznn">
+            <input type="hidden" name="_subject" value="Website feedback — review before sharing" />
+            <input type="hidden" name="source_site" value="Smith-Perrot Education Services" />
+            <input type="text" name="_gotcha" class="hidden-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <small>Fields marked * are required. Please leave out employer names and personal details about anyone else.</small>
+            <div class="form-row">
+              <label><span>Your name *</span><input name="name" autocomplete="name" required maxlength="100" pattern=".*\S.*" /></label>
+              <label><span>Email (private) *</span><input type="email" name="email" required autocomplete="email" maxlength="254" /></label>
+            </div>
+            <label><span>How did we work together? *</span>
+              <select name="relationship" required>
+                <option value="">Choose one</option>
+                <option>Student or mentee</option>
+                <option>Workshop participant</option>
+                <option>Coaching participant</option>
+                <option>Professional colleague</option>
+                <option>Community or volunteer partner</option>
+                <option>Consulting client</option>
+                <option>Something else</option>
+              </select>
+            </label>
+            <label><span>What was it like working with me? *</span><textarea name="experience" required rows="4" maxlength="3000"></textarea></label>
+            <label><span>What stood out or made a difference? (optional)</span><textarea name="highlight" rows="3" maxlength="1500"></textarea></label>
+            <fieldset>
+              <legend>May I share your feedback on my website? *</legend>
+              <label><input type="radio" name="publication_permission" required value="Private — do not publish" checked />No, please keep it private.</label>
+              <label><input type="radio" name="publication_permission" value="Approved for anonymous website quote only" />Yes, without my name.</label>
+              <label><input type="radio" name="publication_permission" id="named-quote" value="Approved for website quote with display name only" />Yes, with the name I provide below.</label>
+            </fieldset>
+            <label id="public-name-label"><span>Name to show with your quote</span><input name="display_name" maxlength="70" autocomplete="off" placeholder="First name or initials" pattern=".*\S.*" /></label>
+            <button type="submit" class="btn btn-primary">Send feedback</button>
+          </form>
+          <p role="status" tabindex="-1" id="feedback-status"></p>
+        </details>
+      </div>
+    </section>
+
     <section class="section contact-section" id="contact">
       <div class="container contact-grid">
         <div class="contact-copy reveal">
@@ -342,6 +419,7 @@
         <a href="#hire">Services</a>
         <a href="#audiences">Who I Work With</a>
         <a href="#experience">Real World Experience</a>
+        <a href="#reviews">Share Your Experience</a>
         <a href="#contact">Contact</a>
       </nav>
       <div class="footer-contact">
@@ -359,5 +437,58 @@
 
   <button id="scroll-top" aria-label="Scroll to top">↑</button>
   <script src="script.js"></script>
+  <script>
+    (() => {
+      const form = document.getElementById('feedback-form');
+      const panel = document.getElementById('share-your-experience');
+      const status = document.getElementById('feedback-status');
+      const submit = form.querySelector('button');
+      const display = form.elements.display_name;
+      function updateChoice() {
+        const named = document.getElementById('named-quote').checked;
+        display.disabled = !named;
+        display.required = named;
+        display.parentElement.hidden = !named;
+        display.parentElement.querySelector('span').textContent = 'Name to show with your quote *';
+      }
+      form.addEventListener('change', updateChoice);
+      window.addEventListener('pageshow', updateChoice);
+      updateChoice();
+      function openFeedback() {
+        if (location.hash === '#reviews' || location.hash === '#share-your-experience') panel.open = true;
+      }
+      document.querySelectorAll('a[href="#reviews"]').forEach(link => link.addEventListener('click', () => panel.open = true));
+      window.addEventListener('hashchange', openFeedback);
+      openFeedback();
+      form.elements.experience.addEventListener('input', e => e.target.setCustomValidity(''));
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        if (submit.disabled) return;
+        if (!form.elements.experience.value.trim()) {
+          form.elements.experience.setCustomValidity('Please write a few words about your experience.');
+          form.reportValidity();
+          return;
+        }
+        updateChoice();
+        const data = new FormData(form);
+        submit.disabled = true;
+        submit.textContent = 'Sending…';
+        status.textContent = '';
+        try {
+          const response = await fetch(form.action, {method:'POST', body:data, headers:{Accept:'application/json'}});
+          if (!response.ok) throw new Error('Feedback not accepted');
+          form.reset();
+          updateChoice();
+          form.hidden = true;
+          status.textContent = 'Thank you for taking the time to write. Your feedback was sent to me for review.';
+        } catch {
+          submit.disabled = false;
+          submit.textContent = 'Send feedback';
+          status.textContent = 'I couldn’t confirm that your note went through. Your words are still here. Please try again or email me directly.';
+        }
+        status.focus();
+      });
+    })();
+  </script>
 </body>
 </html>
