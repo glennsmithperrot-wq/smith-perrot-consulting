@@ -1982,3 +1982,6 @@ h2,.section-heading h2,.contact-copy h2,.family-note h2{font-size:clamp(2rem,3.6
  .family-note p:not(.eyebrow){font-size:1rem}
  .audience-grid span{padding:14px;min-height:56px}
 }
+
+@media(min-width:761px){.hire-grid article h3,.service-example-grid article h3{min-height:2.36em}}
+@media(min-width:1081px){.publication-grid article h3{min-height:2.36em}}
